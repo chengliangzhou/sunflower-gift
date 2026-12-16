@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 695" preserveAspectRatio="none" fill="none">
+ <defs>
+  <path id="glitter" fill="#ffe7a4" d="M0-15Q1-2 11 0Q1 1 0 15Q-1 1-11 0Q-1-2 0-15"/>
+  <path id="blink" d="M-7 0Q0-1 0-10Q0-1 7 0Q0 1 0 10Q0 1-7 0" stroke="#fff6d0" stroke-width="1.6"/>
+  <g id="petal"><path d="M-13-5Q-4-13 10-1Q3 12-10 5L-7 1Z" fill="#ffc4dc"/><path d="M-8 0L10-1L-12-4Z" fill="#ffdfeb"/></g>
+  <path id="star" d="M0-12L4-4L13-3L6 3L8 12L0 8L-8 12L-6 3L-13-3L-4-4Z" fill="#ffe594" stroke="#fff0bd" stroke-linejoin="round" stroke-width="1.5"/>
+ </defs>
+ <g stroke="#ffedc7" stroke-opacity=".44" stroke-width="1.4">
+  <path d="M99 91V181M137 91V139M1269 91V159M1324 91V221" stroke-dasharray="2 5" stroke-linecap="round"/>
+ </g>
+ <use href="#star" transform="translate(99 188) rotate(-10)"/><use href="#glitter" x="137" y="146"/>
+ <use href="#blink" x="1269" y="164"/><use href="#star" transform="translate(1324 227) rotate(10)"/>
+ <use href="#glitter" x="347" y="130"/><use href="#glitter" x="1163" y="168"/>
+ <use href="#blink" x="391" y="181"/><use href="#blink" x="1055" y="103"/>
+ <use href="#glitter" x="218" y="345"/><use href="#blink" x="1194" y="310"/>
+ <use href="#glitter" x="96" y="429"/><use href="#glitter" x="1351" y="439"/>
+ <use href="#blink" x="302" y="269"/><use href="#glitter" x="415" y="320"/>
+ <use href="#blink" x="1109" y="392"/><use href="#blink" x="182" y="215"/>
+ <use href="#petal" transform="translate(90 303) rotate(-40) scale(.84)"/>
+ <use href="#petal" transform="translate(227 245) rotate(51) scale(.62)"/>
+ <use href="#petal" transform="translate(397 216) rotate(-32) scale(.72)"/>
+ <use href="#petal" transform="translate(1180 241) rotate(139) scale(.92)"/>
+ <use href="#petal" transform="translate(1311 342) rotate(57) scale(.66)"/>
+ <use href="#petal" transform="translate(1228 428) rotate(-30) scale(.72)"/>
+</svg>

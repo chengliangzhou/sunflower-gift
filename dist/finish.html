@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>库洛牌图鉴 · 小葵的生日邮局</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#423765 url('assets/stardust.svg') center top/1170px auto;color:#fff8eb;font:15px/1.6 system-ui}
+main{width:min(90%,1160px);margin:auto;padding:42px 0}
+h1{font-size:clamp(26px,4vw,34px);letter-spacing:.13em;margin:0}
+small{letter-spacing:.18em;color:#ffdfa2}
+header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+p{margin:0;color:#f5d9ec;font-size:14px}
+button,a{color:inherit;font:inherit;cursor:pointer;background:transparent;border:none;padding:0;text-decoration:none}
+section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(125px,39vw),1fr));gap:28px clamp(18px,2vw,34px)}
+section button{font-size:13px}
+img{display:block;border-radius:5% / 2.3%;box-shadow:0 0 0 2px #fff6ec,0 6px 15px #24154468;margin:0 auto 12px}
+section img{width:100%;aspect-ratio:.45;object-fit:contain;background:#fff4dd}
+section button:hover img,section button:focus-visible img{outline:2px solid #ffdf99;outline-offset:5px}
+dialog{background:#fff2f2;color:#713456;border:none;padding:22px 18px;border-radius:18px;max-width:96vw;text-align:center}
+dialog::backdrop{background:#281839ce}
+dialog img{height:min(68svh,730px);max-width:80vw;object-fit:contain}
+nav{display:flex;justify-content:center;align-items:center;gap:8px;margin:14px auto 0}
+nav button{padding:7px 12px;border-radius:22px;background:#f8d7e3}
+a{font-size:14px}
+strong{font-size:14px;display:block;margin-bottom:14px}
+</style>
+<main>
+<header><div><small>小葵的生日邮局　✦　53 ＋ 1</small><h1>库洛牌图鉴</h1></div>
+<p>点击卡牌放大，用左右方向键翻看。</p></header>
+<section></section></main>
+<dialog aria-labelledby="name"><strong id="name"></strong><a download><img alt="">下载这张牌 ↓</a>
+<nav><button id="prev" aria-label="上一张">←</button><button id="close">关闭</button><button id="next" aria-label="下一张">→</button></nav></dialog>
+<script>
+const ids='loop maze mirror mist move power fight firey float flower freeze glow fly arrow big bubbles change cloud create dark dash dream earthy erase rain return sand shadow shield shot sword nothing through thunder time twin illusion jump libra light little lock silent sleep snow song storm sweet voice watery wave windy wood back'.split(' ')
+const names=Array.from('轮迷镜雾移力斗火浮花冻灯翔矢大泡替云创暗驱梦地消雨戾砂影盾击剑无拔雷时双幻跳秤光小锁静眠雪歌岚甘声水波风树').concat('牌背')
+const q = selector => document.querySelector(selector)
+const path = i => 'assets/clow/blossom/' + ids[i] + '.svg'
+const label = i => names[i] + ' · ' + ids[i].toUpperCase()
+let current = 0
+function inspect(i) {
+  current = (i + ids.length) % ids.length
+  q('strong').textContent = label(current)
+  q('dialog img').src = q('a').href = path(current)
+  if (!q('dialog').open) q('dialog').showModal()
+}
+q('section').replaceChildren(...ids.map((id,i) => {
+  const button = document.createElement('button')
+  button.innerHTML = '<img loading="lazy" alt="" src="' + path(i) + '">' + label(i)
+  button.onclick = () => inspect(i)
+  return button
+}))
+q('#prev').onclick = () => inspect(current - 1)
+q('#next').onclick = () => inspect(current + 1)
+q('#close').onclick = () => q('dialog').close()
+q('dialog').onkeydown = e => {
+  if (e.key === 'ArrowLeft') inspect(current - 1)
+  if (e.key === 'ArrowRight') inspect(current + 1)
+}
+</script></html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 120">
+ <defs>
+  <linearGradient id="pearl" x2="0" y2="1"><stop stop-color="#fff6ff"/><stop offset=".75" stop-color="#ffebf3"/><stop offset="1" stop-color="#f1bcd9"/></linearGradient>
+  <path id="seat" d="M13 83Q22 65 51 65Q54 39 86 38Q110 2 168 32Q209 3 241 31Q294 16 319 57Q351 56 368 78Q344 90 309 87Q290 105 253 98Q222 125 180 104Q146 119 125 100Q95 103 77 88Q34 100 13 83Z"/>
+ </defs>
+ <use href="#seat" fill="url(#pearl)" stroke="#fffcf5" stroke-width="3"/>
+ <path d="M21 82Q49 85 63 69Q80 77 98 60Q117 42 151 56Q177 32 216 56Q232 37 273 51Q285 34 310 57Q301 30 244 34Q210 7 169 33Q106 4 85 41Q60 42 51 67Q31 67 21 82" fill="#fffdfa"/>
+ <g fill="#fff7d2"><path d="M26 25Q27 40 41 41Q27 43 26 59Q25 43 11 41Q25 40 26 25"/><circle cx="9" cy="23" r="3"/><circle cx="344" cy="38" r="4"/></g>
+</svg>

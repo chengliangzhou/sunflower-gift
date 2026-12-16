@@ -1,0 +1,72 @@
+/* Both atlases have four individually illustrated cels. Position changes are
+   discrete cuts. Only the flight path moves continuously between drawings. */
+@media (any-hover: hover) and (any-pointer: fine) {
+  html, body, dialog, dialog::backdrop, button:disabled {
+    cursor: url('assets/star-wand.svg') 15 14, auto;
+  }
+  a, button:not(:disabled) { cursor: url('assets/star-wand.svg') 15 14, pointer; }
+}
+#companions, #companions * { pointer-events: none; user-select: none; }
+#companions { position: absolute; inset: 0; }
+.friend, .kero { position: absolute; aspect-ratio: 1; }
+.friend {
+  width: min(calc(var(--dial) * .61), 23.5vw, 305px); top: 61%; translate: 0 -50%;
+}
+.sakura { right: calc(50% + var(--dial) * .535); --side: 0%; }
+.tomoyo { left: calc(50% + var(--dial) * .535); --side: 100%; }
+.friend::before {
+  content: ""; position: absolute; width: 120%; left: -10%; height: 35%; bottom: -5%;
+  background: url("assets/cloud-seat.svg") center/contain no-repeat;
+}
+.tomoyo::before { transform: scaleX(-1); }
+.cel { position: absolute; inset: 0; background-size: 200% 200%; background-repeat: no-repeat; }
+.friend .cel {
+  background-image: url("assets/sakura-tomoyo.png"); background-position: var(--side) 0%;
+}
+.kero { left: calc(50% + var(--dial) * .6); width: min(calc(var(--dial) * .23), 10vw); top: 5%; }
+.kero .cel { background-image: url("assets/kero-flight.png"); }
+.friend i {
+  position: absolute; opacity: 0; width: 32%; aspect-ratio: 1;
+  background: radial-gradient(closest-side, white 10%, #fffccfaf 39%, transparent);
+}
+.friend i::after {
+  content: ""; position: absolute; inset: 2%; background: #fffef1;
+  clip-path: polygon(50% 0,56% 42%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 42%);
+}
+.sakura i { top: -9%; left: 69%; }
+.tomoyo i { top: 9%; left: 14%; }
+#companions.paused *, #companions.paused *::before { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.low-effects) .kero { animation: soar 5.6s ease-in-out infinite; }
+  html:not(.low-effects) .kero .cel { animation: beat .76s steps(1,end) infinite; }
+  html:not(.low-effects) .friend { animation: cloud-ride 6.8s ease-in-out infinite; }
+  html:not(.low-effects) .tomoyo { animation-delay: -2.2s; }
+  #gift-room:is(:has(.is-moving), .is-opening, :has(#confetti:not([hidden]))) {
+    .friend .cel { background-position-y: 100%; }
+    .friend i { animation: sparkle .52s ease-out; }
+    .tomoyo i { animation-delay: .16s; }
+    .kero .cel { animation: none; background-position: 100% 100%; }
+  }
+}
+@keyframes beat {
+  0%, 100% { background-position: 0 0; }
+  25%, 75% { background-position: 100% 0; }
+  50% { background-position: 0 100%; }
+}
+@keyframes soar {
+  0%, 100% { transform: translate(0, 0) rotate(6deg); }
+  42% { transform: translate(-11%, -14%) rotate(-5deg); }
+  72% { transform: translate(-5%, 2%) rotate(2deg); }
+}
+@keyframes cloud-ride { 50% { transform: translateY(-2.5%); } }
+@keyframes sparkle {
+  0% { opacity: 0; transform: scale(.2); }
+  38% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.26); }
+}
+@media (max-width: 760px) {
+  .friend { width: min(24vw, 143px); top: 99%; z-index: 1; }
+  .sakura { left: max(.5%, 50% - var(--dial) * .79); right: auto; }
+  .tomoyo { right: max(.5%, 50% - var(--dial) * .79); left: auto; }
+  .kero { top: -15%; left: auto; right: .8%; width: min(13.5vw, 75px); }
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#414786">
+  <meta name="description" content="小葵和爸爸，把一整年的偏爱藏进十封生日来信。致最爱的冉冉小仙女。">
+  <title>小葵的生日邮局 · 致冉冉小仙女</title>
+  <link rel="icon" href="assets/sakura-key.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/sakura-tomoyo.png" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="gifts.js" defer></script>
+  <script src="gift-state.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="companions.css">
+</head>
+<body data-theme="sakura">
+  <header class="site-header">
+    <a href="./" class="brand" aria-label="小葵的生日邮局首页"><img src="assets/sakura-key.svg" alt="" width="38" height="38"><span>小葵的生日邮局<small>SUNFLOWER POST OFFICE</small></span></a>
+    <nav aria-label="主导航"><a href="#gift-room" class="nav-current">生日礼物</a><button class="text-button" id="letter-button">小葵的悄悄话<span class="tiny-star" aria-hidden="true">♡</span></button></nav>
+    <button id="music-button" class="music-button" aria-label="播放主题曲 Catch You Catch Me" title="Catch You Catch Me · GUMI" aria-pressed="false"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="music-label">播放主题曲</span></button>
+    <audio id="theme" loop preload="none" src="https://music.163.com/song/media/outer/url?id=28762528.mp3"></audio>
+    <p id="music-notice" role="status" hidden>主题曲暂时无法播放。<a href="https://music.apple.com/us/song/1318186200" target="_blank" rel="noreferrer">在 Apple Music 打开</a></p>
+  </header>
+  <main id="gift-room">
+    <div id="meteor-sky" aria-hidden="true"></div>
+    <section class="intro" aria-labelledby="main-title">
+      <div class="eyebrow"><span></span>11-26<span></span></div>
+      <h1 id="main-title">冉冉小仙女，生日快乐</h1>
+      <p>小葵负责收集星光，爸爸负责实现愿望。</p>
+    </section>
+    <section class="gift-stage" aria-label="十张库洛牌环形抽卡">
+      <div class="sky" aria-hidden="true"><div id="stars"></div></div>
+      <div class="cloudbank" aria-hidden="true"></div>
+      <div id="companions" aria-hidden="true">
+        <div class="friend sakura"><span class="cel"></span><i></i></div>
+        <div class="friend tomoyo"><span class="cel"></span><i></i></div>
+        <div class="kero"><span class="cel"></span></div>
+      </div>
+      <div id="magic-floor" class="magic-floor" aria-hidden="true">
+        <img class="star-map" src="assets/magic-circle.svg" alt="">
+        <img class="sun-moon" src="assets/sun-moon.svg" alt="">
+        <span class="orbit-shine"></span>
+      </div>
+      <div id="selection-magic" class="selection-magic" aria-hidden="true" hidden></div>
+      <div id="carousel" class="carousel" role="group" aria-label="选择你的生日卡牌"></div>
+      <div id="confetti" aria-hidden="true" hidden></div>
+    </section>
+    <div class="selection" aria-live="polite"><span id="selection-number">01 / 10</span><span class="selection-line"></span><span id="selection-name">第一封 · 向阳而生</span></div>
+    <section class="draw-controls" aria-label="抽卡操作">
+      <p class="instruction" id="instruction">点击选牌，按「开启生日魔法」翻面</p>
+      <div class="control-row">
+        <button id="previous" class="turn-button" aria-label="上一张牌"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+        <button id="draw-button" class="primary-button"><span aria-hidden="true">✧</span><span id="draw-label">开启生日魔法</span><span aria-hidden="true">✧</span></button>
+        <button id="next" class="turn-button" aria-label="下一张牌"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+      </div>
+      <button id="shuffle-button" class="shuffle-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4M4 7h4c5 0 3 10 8 10h4M16 13l4 4-4 4M4 17h4c2 0 3-2 4-5"/></svg>让小葵帮我选</button>
+      <a id="experience-link" class="shuffle-button" href="?preview=1" hidden>重新体验抽卡<span class="experience-note">已抽礼物会保留</span></a>
+    </section>
+    <aside class="postscript"><p>“妈妈，虽然我还小，<br>但我知道，你是全世界最好的妈妈。”</p><span class="signature">—— 你的小葵</span></aside>
+  </main>
+  <footer><span>寄件人：爸爸 & 周小葵</span><span class="footer-center">每一份礼物，都是爱你的另一种说法。</span><span>11-26 · 生日限定</span></footer>
+  <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-title">
+    <button class="close-button" data-close="letter-dialog" aria-label="关闭信件">×</button>
+    <div class="letter-paper"><span class="letter-kicker">一封来自小葵的信</span><img src="assets/sakura-key.svg" alt="" width="60" height="60"><h2 id="letter-title">亲爱的妈妈：</h2><p>爸爸说，今天是你的生日。<br>所以我要把最亮的星星、最暖的太阳，<br>还有我最用力的抱抱，都送给你。</p><p>谢谢你把我带到这个世界，<br>也谢谢你，让我们的家每天都有光。</p><p>今天，你不用做超人。<br>做回那个被宠爱的小仙女就好。</p><p class="letter-ending">妈妈，生日快乐。<br>我和爸爸，永远最最最爱你。</p><div class="letter-signature">你的小葵 & 爱你的爸爸<br><small>11-26</small></div><span class="letter-stamp" aria-hidden="true">爱已送达<br>WITH LOVE</span></div>
+  </dialog>
+  <dialog id="result-dialog" class="result-dialog" aria-labelledby="result-title">
+    <button class="close-button" data-close="result-dialog" aria-label="关闭礼物">×</button>
+    <div class="reveal-content"><div class="result-eyebrow">小葵为你送达了一份偏爱</div><div class="result-illustration" id="result-illustration" aria-hidden="true"></div><span id="result-category" class="result-category"></span><h2 id="result-title"></h2><p id="result-description"></p><blockquote><span id="result-note"></span> <cite>—— 小葵</cite></blockquote><div class="gift-coupon"><span>冉冉小仙女专属 · 生日礼物纪念卡</span><strong id="result-code"></strong></div><button id="save-button" class="primary-button">保存这张礼物卡</button><button id="read-letter" class="text-button">再读一封小葵的信</button><button id="preview-reset" class="text-button" hidden>重新体验抽卡</button><a id="result-experience-link" class="text-button" href="?preview=1" hidden>重新体验抽卡</a><p id="save-status" class="save-status" role="status"></p><p id="result-hint" class="result-hint">惊喜已替你记好，再次打开仍会在这里。</p></div>
+  </dialog>
+  <div id="summon-scene" class="summon-scene" aria-hidden="true" hidden>
+    <div class="summon-vignette"></div>
+    <div class="summon-dial">
+      <div class="summon-circle summon-circle-outer"><img src="assets/sun-moon.svg" alt=""></div>
+      <div class="summon-circle summon-circle-inner"><img src="assets/magic-circle.svg" alt=""></div>
+    </div>
+    <div class="summon-beam"></div>
+    <div class="summon-flash"></div>
+    <div id="summon-sparks" class="summon-sparks"></div>
+    <div id="summon-card" class="summon-card"></div>
+  </div>
+  <noscript><p class="noscript">请开启浏览器 JavaScript，让小葵把生日礼物送到你面前。</p></noscript>
+</body>
+</html>

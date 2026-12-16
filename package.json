@@ -1,0 +1,16 @@
+{
+  "name": "sunflower-gift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "小葵的生日邮局：十张库洛牌环形生日抽卡",
+  "scripts": {
+    "build:cards": "node scripts/clow-material.mjs",
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/dev.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

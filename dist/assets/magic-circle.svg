@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 1000 1000" fill="none" stroke-linejoin="round">
+  <title>星之法阵 · 十二芒与金色星芯</title>
+  <defs>
+    <linearGradient id="foil" x1="-360" x2="370" y1="-270" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffbfa1"/><stop offset=".18" stop-color="#fff9cc"/><stop offset=".32" stop-color="#ffa698"/>
+      <stop offset=".57" stop-color="#fff3b9"/><stop offset=".83" stop-color="#ffae85"/><stop offset="1" stop-color="#fff8c7"/>
+    </linearGradient>
+    <linearGradient id="sunlit" x2=".4" y2="1">
+      <stop stop-color="#ffffe3"/><stop offset=".48" stop-color="#ffeb9d"/><stop offset="1" stop-color="#ffba79"/>
+    </linearGradient>
+    <linearGradient id="shade" x2=".3" y2="1">
+      <stop stop-color="#ffc878"/><stop offset=".62" stop-color="#e9845c"/><stop offset="1" stop-color="#b3405a"/>
+    </linearGradient>
+    <radialGradient id="core"><stop stop-color="#fb857b" stop-opacity=".9"/><stop offset=".7" stop-color="#e6648a" stop-opacity=".24"/><stop offset="1" stop-color="#902857" stop-opacity="0"/></radialGradient>
+    <path id="square" d="M0-381L381 0L0 381L-381 0Z"/>
+    <g id="net"><use href="#square"/><use href="#square" transform="rotate(30)"/><use href="#square" transform="rotate(60)"/></g>
+    <g id="tick"><path d="M0-380V-278M-9-353L0-365L9-353L0-341Z"/><circle cy="-331" r="3.5" fill="#ffefd2"/></g>
+    <g id="axis"><use href="#tick"/><use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(60)"/></g>
+    <g id="facet">
+      <path d="M0-248L59-81L0 0L-59-81Z" fill="url(#sunlit)"/>
+      <path d="M0-248L59-81L0 0Z" fill="url(#shade)"/>
+      <path d="M0-248L0 0L-59-81" stroke="#fff5b5" stroke-width="2"/>
+    </g>
+    <g id="point"><path d="M0-250L99-58H-99Z" stroke="#ffbdad" stroke-width="3" fill="#be4574" fill-opacity=".75"/><path d="M0-250V-64" stroke="#fff0b3" stroke-width="3"/></g>
+  </defs>
+  <circle r="382" fill="url(#core)"/>
+  <g stroke="url(#foil)" stroke-width="3">
+    <use href="#axis"/><use href="#axis" transform="rotate(90)"/><use href="#axis" transform="rotate(180)"/><use href="#axis" transform="rotate(270)"/>
+    <use href="#net" stroke-width="13"/><use href="#net" stroke="#8f3e56" stroke-width="6"/>
+    <circle r="275" stroke-width="6"/><circle r="266"/>
+    <circle r="258" stroke-width="14" stroke-dasharray="3 17.263"/>
+    <circle r="250" stroke-width="4"/>
+  </g>
+  <g transform="rotate(36)">
+    <use href="#point"/><use href="#point" transform="rotate(72)"/><use href="#point" transform="rotate(144)"/>
+    <use href="#point" transform="rotate(216)"/><use href="#point" transform="rotate(288)"/>
+  </g>
+  <g stroke="#a74843" stroke-width="3">
+    <use href="#facet"/><use href="#facet" transform="rotate(72)"/><use href="#facet" transform="rotate(144)"/>
+    <use href="#facet" transform="rotate(216)"/><use href="#facet" transform="rotate(288)"/>
+  </g>
+  <path stroke="#fff7b8" stroke-width="4" d="M0-248L59-81L236-77L95 31L146 201L0 100L-146 201L-95 31L-236-77L-59-81Z"/>
+</svg>

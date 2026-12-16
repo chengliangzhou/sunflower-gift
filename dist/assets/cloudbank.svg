@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 300" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="lilac" x2="0" y2="1"><stop stop-color="#e7dcff"/><stop offset="1" stop-color="#dda4d8"/></linearGradient>
+    <linearGradient id="blossom" x2="0" y2="1"><stop stop-color="#fff1f5"/><stop offset=".8" stop-color="#ffcde1"/></linearGradient>
+    <path id="puff" d="M0 20Q1 7 15 10C20-5 46-2 49 12Q62 8 67 20Z"/>
+    <g id="glimmer" fill="#fff8db"><path d="M0-17Q2-2 13 0Q2 2 0 17Q-2 2-13 0Q-2-2 0-17Z"/><circle cx="14" cy="-14" r="2.5"/></g>
+  </defs>
+  <g fill="#f6dffa" opacity=".76">
+    <use href="#puff" x="126" y="55"/><use href="#puff" transform="translate(1252 28) scale(1.2)"/>
+    <use href="#puff" transform="translate(1314 81) scale(.7)"/>
+  </g>
+  <path fill="url(#lilac)" stroke="#fce5fa" stroke-width="3" d="M-5 20Q40 11 65 73Q116 65 136 124Q184 107 222 151Q256 108 313 148Q346 132 373 168Q412 130 458 185L620 151H901Q947 138 992 161Q1036 131 1081 172Q1139 113 1190 133Q1231 87 1283 107Q1305 55 1355 68Q1370 16 1445 5V309H-5Z"/>
+  <path fill="url(#blossom)" stroke="#fff5e8" stroke-width="3" d="M-4 101Q49 85 71 144Q103 111 161 155C222 141 199 220 306 184Q337 143 396 180Q455 157 507 238L913 241Q982 165 1015 192Q1049 133 1116 170Q1137 160 1168 193Q1199 148 1245 168Q1281 121 1332 141Q1360 79 1444 91V309H-4Z"/>
+  <path fill="#fff5f6" d="M-3 171Q35 158 79 197Q138 153 190 222Q252 172 302 226Q348 219 368 241Q407 196 480 241Q504 215 580 255L874 254Q926 208 980 245Q1022 196 1070 218Q1134 170 1182 224Q1233 180 1276 207Q1320 142 1384 188Q1415 159 1445 162V309H-3Z"/>
+  <g><use href="#glimmer" transform="translate(93 113)"/><use href="#glimmer" transform="translate(275 213) scale(.7)"/><use href="#glimmer" transform="translate(1361 77)"/><use href="#glimmer" transform="translate(1144 194) scale(.7)"/></g>
+</svg>

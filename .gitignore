@@ -1,0 +1,38 @@
+# Editor, local publishing settings and private environment files
+.idea/
+.vscode/
+*.iml
+/.openai/
+.env
+.env.*
+!.env.example
+
+# Dependencies, temporary files and test runs
+node_modules/
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+Desktop.ini
+/*.bundle
+
+# The rest of dist/ is hand-written application code and live artwork.
+/dist/assets/clow/blossom/
+/dist/qa-*.html
+/build/
+/clow-sheet-*.b64
+
+# Local design history, one-off sheet splitter and retired page assets
+/archive/clow-legacy/
+/scripts/split-clow.ps1
+/dist/assets/card-weave.svg
+/dist/assets/celestial.png
+/dist/assets/night-sky.png
+/dist/assets/sakura-seal.svg
+/dist/assets/star-trail.svg
+/dist/assets/sunflower.svg
+/dist/assets/twilight.png
